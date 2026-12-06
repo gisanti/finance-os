@@ -34,6 +34,11 @@ jobs:
           if (Test-Path "finance-os-desktop") { Remove-Item "finance-os-desktop" -Recurse -Force }
           Move-Item -LiteralPath $project -Destination "finance-os-desktop"
 
+      - name: Apply 1.4.1 visual update
+        shell: pwsh
+        run: |
+          .github/scripts/prepare-1.4.1.ps1
+
       - name: Setup Node
         uses: actions/setup-node@v5
         with:
