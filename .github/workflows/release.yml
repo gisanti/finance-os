@@ -18,7 +18,10 @@ jobs:
 
       - name: Extract source archive
         shell: pwsh
-        run: Expand-Archive -Path FINANCE_OS_Desktop_v1.2.0_Updater_Source.zip -DestinationPath .
+        run: |
+          $archive = Get-ChildItem -Path . -Filter 'FINANCE_OS_Desktop_v1.2.0_Updater_Source*.zip' | Select-Object -First 1
+          if (-not $archive) { throw "Source archive not found in repository root." }
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath .
 
       - name: Setup Node
         uses: actions/setup-node@v4
