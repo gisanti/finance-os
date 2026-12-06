@@ -21,7 +21,12 @@ jobs:
         run: |
           $archive = Get-ChildItem -Path . -Filter 'FINANCE_OS_Desktop_v1.2.0_Updater_Source*.zip' | Select-Object -First 1
           if (-not $archive) { throw "Source archive not found in repository root." }
-          Expand-Archive -LiteralPath $archive.FullName -DestinationPath .
+          $extractPath = Join-Path $env:RUNNER_TEMP "finance-os-source"
+          Expand-Archive -LiteralPath $archive.FullName -DestinationPath $extractPath -Force
+          $project = Join-Path $extractPath "finance-os-desktop"
+          if (-not (Test-Path (Join-Path $project "package.json"))) { throw "finance-os-desktop/package.json not found in source archive." }
+          if (Test-Path "finance-os-desktop") { Remove-Item "finance-os-desktop" -Recurse -Force }
+          Move-Item -LiteralPath $project -Destination "finance-os-desktop"
 
       - name: Setup Node
         uses: actions/setup-node@v4
