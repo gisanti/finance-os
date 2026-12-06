@@ -1,0 +1,55 @@
+{
+  "name": "finance-os-desktop",
+  "version": "1.2.0",
+  "description": "FINANCE OS - Atualizador integrado e contas recorrentes",
+  "main": "main.cjs",
+  "author": "FINANCE OS",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish always",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "electron-updater": "^6.6.2"
+  },
+  "build": {
+    "appId": "br.financeos.desktop",
+    "productName": "FINANCE OS",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FINANCE OS",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "gisanti",
+        "repo": "finance-os",
+        "releaseType": "release"
+      }
+    ]
+  }
+}

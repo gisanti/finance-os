@@ -1,0 +1,48 @@
+FINANCE OS DESKTOP - VERSAO 1.0.2
+=================================
+
+REQUISITOS
+- Windows 11 64 bits
+- Node.js 22 LTS (https://nodejs.org/) para testar ou gerar o instalador
+- Internet apenas durante a instalacao/compilacao das dependencias do Electron
+- Python e Visual Studio Build Tools NAO sao necessarios
+
+TESTAR O PROGRAMA
+1. Extraia todo o ZIP para uma pasta do computador.
+2. Instale Node.js 22 LTS.
+3. Clique duas vezes em INICIAR_NO_WINDOWS.bat.
+4. Aguarde a instalacao das dependencias e a abertura do programa.
+
+GERAR O INSTALADOR .EXE
+1. Clique duas vezes em GERAR_INSTALADOR_WINDOWS.bat.
+2. Aguarde a compilacao.
+3. O instalador sera criado na pasta dist.
+4. Execute o arquivo FINANCE OS Setup para instalar e criar o atalho.
+
+ARMAZENAMENTO E BACKUP
+- Arquivo local de dados: %APPDATA%\finance-os-desktop\finance-os-data.json
+- Backups automaticos: %APPDATA%\finance-os-desktop\backups
+- O sistema cria um backup automatico por dia de uso e conserva os 30 mais recentes.
+- Na tela Configuracoes, use Criar backup manual para escolher onde salvar um JSON.
+- Use Restaurar backup para importar um backup JSON anteriormente exportado.
+- Use Abrir pasta de backups para localizar os backups automaticos.
+- Os dados ficam fora da pasta de instalacao e nao sao apagados ao desinstalar o aplicativo.
+- A versao 1.0.2 inicia totalmente vazia, sem nomes, lancamentos, metas ou orcamentos de exemplo.
+- Para zerar uma instalacao ja existente, abra Configuracoes e clique em Apagar todos os dados. Os backups anteriores permanecem guardados.
+
+IMPORTANTE
+- Guarde uma copia dos backups em outro disco ou pendrive.
+- O sistema nao envia dados para a internet.
+- O backup automatico e disparado ao iniciar o aplicativo e verificado novamente a cada hora enquanto estiver aberto.
+- O armazenamento e feito em arquivo JSON local, com gravacao atomica. Esta escolha elimina a compilacao de modulos nativos que causou o erro node-gyp da versao anterior.
+- Este pacote contem o projeto-fonte e scripts para gerar o instalador no Windows. O arquivo .EXE final precisa ser compilado em um computador Windows com acesso a internet para baixar as dependencias do Electron.
+
+
+ATUALIZAÇÃO 1.1.0
+- Novo módulo de contas recorrentes em Contas e vencimentos.
+- Cadastro de nome, valor, categoria, responsável, dia de vencimento e conta de pagamento.
+- Geração mensal automática de uma ocorrência por conta, sem duplicação no mesmo mês.
+- Possibilidade de pausar, reativar ou excluir o modelo; lançamentos já gerados são preservados.
+
+INSTALAÇÃO SOBRE A VERSÃO ANTERIOR
+Use o instalador gerado em dist e instale no mesmo diretório da versão atual. O appId foi mantido e os dados do usuário ficam na pasta de dados do Windows, fora da pasta de instalação. Mesmo assim, faça um backup manual antes de atualizar.
