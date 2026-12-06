@@ -14,7 +14,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Extract source archive
         shell: pwsh
@@ -29,9 +31,23 @@ jobs:
           Move-Item -LiteralPath $project -Destination "finance-os-desktop"
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
+
+      - name: Ensure version tag exists
+        shell: pwsh
+        run: |
+          $package = Get-Content "finance-os-desktop/package.json" -Raw | ConvertFrom-Json
+          $tag = "v$($package.version)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "refs/tags/$tag:refs/tags/$tag" 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            git tag $tag
+            git push origin "refs/tags/$tag"
+          }
+          git show-ref --verify "refs/tags/$tag"
 
       - name: Install dependencies
         working-directory: finance-os-desktop
