@@ -57,10 +57,11 @@ jobs:
         working-directory: finance-os-desktop
         run: |
           npm pkg set "dependencies.electron-updater=^6.6.2"
+          npm pkg set "build.publish[0].repo=finance-os-releases"
           npm install
 
       - name: Build and publish
         working-directory: finance-os-desktop
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: npm run dist
