@@ -1,0 +1,36 @@
+name: Build and publish Windows release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract source archive
+        shell: pwsh
+        run: Expand-Archive -Path FINANCE_OS_Desktop_v1.2.0_Updater_Source.zip -DestinationPath .
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: finance-os-desktop
+        run: npm install
+
+      - name: Build and publish
+        working-directory: finance-os-desktop
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run dist
