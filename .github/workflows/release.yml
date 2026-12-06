@@ -25,7 +25,7 @@ jobs:
       - name: Extract source archive
         shell: pwsh
         run: |
-          $archive = Get-ChildItem -Path . -Filter 'FINANCE_OS_Desktop_v1.2.0_Updater_Source*.zip' | Select-Object -First 1
+          $archive = Get-ChildItem -Path . -Filter 'FINANCE_OS_1.4.0_Gerador_Instalador_Corrigido.zip' | Select-Object -First 1
           if (-not $archive) { throw "Source archive not found in repository root." }
           $extractPath = Join-Path $env:RUNNER_TEMP "finance-os-source"
           Expand-Archive -LiteralPath $archive.FullName -DestinationPath $extractPath -Force
@@ -74,6 +74,7 @@ jobs:
         run: |
           npm pkg set "dependencies.electron-updater=^6.6.2"
           npm pkg set "build.publish[0].repo=finance-os-releases"
+          npm pkg set "scripts.dist=electron-builder --win nsis --publish always"
           npm install
 
       - name: Build and publish
