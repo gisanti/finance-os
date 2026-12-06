@@ -53,6 +53,16 @@ jobs:
           }
           git show-ref --verify "refs/tags/$tag"
 
+      - name: Publish version tag to releases repository
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          $package = Get-Content "finance-os-desktop/package.json" -Raw | ConvertFrom-Json
+          $tag = "v$($package.version)"
+          $remote = "https://x-access-token:$env:GH_TOKEN@github.com/gisanti/finance-os-releases.git"
+          git push $remote "refs/tags/$tag:refs/tags/$tag"
+
       - name: Install production updater dependency
         working-directory: finance-os-desktop
         run: |
