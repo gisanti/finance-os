@@ -1,0 +1,32 @@
+FINANCE OS DESKTOP - VERSAO 1.4.0
+=================================
+
+GERAR INSTALADOR .EXE (SEM PUBLICAR NO GITHUB)
+1. Extraia todo o ZIP para uma pasta.
+2. Instale Node.js 22 LTS.
+3. Clique duas vezes em GERAR_INSTALADOR_WINDOWS.bat.
+4. O instalador sera criado na pasta finance-os-desktop\dist.
+5. Execute o arquivo FINANCE OS Setup para instalar.
+
+IMPORTANTE
+O comando normal de compilacao usa --publish never. Portanto, nao precisa de GH_TOKEN nem RELEASES_TOKEN e nao tenta publicar no GitHub.
+
+PUBLICAR NO GITHUB (OPERACAO SEPARADA)
+A publicacao e opcional e exige um token com permissao de escrita no repositorio gisanti/finance-os-releases.
+Configure GH_TOKEN no ambiente e execute:
+  npm run dist:publish
+
+TESTAR O PROGRAMA
+1. Extraia o ZIP.
+2. Instale Node.js 22 LTS.
+3. Abra a pasta finance-os-desktop.
+4. Execute INICIAR_NO_WINDOWS.bat.
+
+DADOS E BACKUPS
+Os dados locais ficam em %APPDATA%\finance-os-desktop\finance-os-data.json.
+Os backups automaticos ficam em %APPDATA%\finance-os-desktop\backups.
+Faça um backup manual antes de instalar uma nova versao.
+
+ESTA DISTRIBUICAO
+Este ZIP contem o codigo-fonte e os scripts para compilar o instalador no Windows.
+O instalador .EXE nao esta incluido; sera gerado localmente pelo script.
