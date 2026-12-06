@@ -53,9 +53,11 @@ jobs:
           }
           git show-ref --verify "refs/tags/$tag"
 
-      - name: Install dependencies
+      - name: Install production updater dependency
         working-directory: finance-os-desktop
-        run: npm install
+        run: |
+          npm pkg set "dependencies.electron-updater=^6.6.2"
+          npm install
 
       - name: Build and publish
         working-directory: finance-os-desktop
