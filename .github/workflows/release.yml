@@ -61,7 +61,13 @@ jobs:
           $package = Get-Content "finance-os-desktop/package.json" -Raw | ConvertFrom-Json
           $tag = "v$($package.version)"
           $remote = "https://x-access-token:$env:GH_TOKEN@github.com/gisanti/finance-os-releases.git"
-          git push $remote "refs/tags/$tag:refs/tags/$tag"
+          git ls-remote --exit-code --tags $remote "refs/tags/$tag"
+          if ($LASTEXITCODE -ne 0) {
+            git push $remote "refs/tags/${tag}:refs/tags/${tag}"
+            if ($LASTEXITCODE -ne 0) { throw "Could not publish tag $tag to finance-os-releases." }
+          } else {
+            Write-Host "Tag $tag already exists in finance-os-releases."
+          }
 
       - name: Install production updater dependency
         working-directory: finance-os-desktop
